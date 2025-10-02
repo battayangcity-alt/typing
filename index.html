@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengetik Cepat created Guntur Priade Utama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-animation" id="bgAnimation"></div>
+    <div class="particles" id="particles"></div>
+    <div class="stars" id="stars"></div>
+    <div class="floating-elements" id="floatingElements"></div>
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Custom Modals -->
+    <div class="custom-modal" id="nameModal">
+        <button class="custom-modal-close" id="closeNameModal">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3>Permainan Berakhir!</h3>
+        <div class="custom-modal-content">
+            <p>Skor Anda: <span id="finalScore">0</span></p>
+            <p>KPM: <span id="finalWpm">0</span></p>
+            <p>Akurasi: <span id="finalAccuracy">0%</span></p>
+            <p>Silakan masukkan nama Anda:</p>
+        </div>
+        <input type="text" id="playerNameInput" class="custom-modal-input" placeholder="Nama Anda" maxlength="20">
+        <div class="custom-modal-buttons">
+            <button class="custom-modal-btn confirm" id="saveScoreBtn">Simpan Skor</button>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="confirmModal">
+        <button class="custom-modal-close" id="closeConfirmModal">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3>Konfirmasi</h3>
+        <div class="custom-modal-content" id="confirmModalContent">
+            Apakah Anda yakin ingin menghapus semua data papan skor?
+        </div>
+        <div class="custom-modal-buttons">
+            <button class="custom-modal-btn confirm" id="confirmDeleteBtn">Ya, Hapus</button>
+            <button class="custom-modal-btn cancel" id="cancelDeleteBtn">Batal</button>
+        </div>
+    </div>
+    
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <button class="locked-setting" id="lockedSettingBtn" title="Tombol terkunci">
+        <i class="fas fa-lock"></i>
+    </button>
+
+    <div class="word-manager" id="wordManager">
+        <button class="close-manager" id="closeManager">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3>Kelola Kata-Kata - <span id="wordManagerLevel">MUDAH</span></h3>
+        <div class="word-list" id="wordList"></div>
+        <div class="add-word-form">
+            <input type="text" id="newWordInput" placeholder="Tambah kata baru...">
+            <button id="addWordBtn">Tambah</button>
+        </div>
+    </div>
+
+    <div class="admin-panel" id="adminPanel">
+        <button class="close-admin" id="closeAdmin">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3>Panel Admin</h3>
+        <div class="admin-actions">
+            <button class="admin-btn" id="openWordManagerBtn">
+                <i class="fas fa-edit"></i> Kelola Kata-Kata (MUDAH)
+            </button>
+            <button class="admin-btn" id="openWordManagerMediumBtn">
+                <i class="fas fa-edit"></i> Kelola Kata-Kata (SEDANG)
+            </button>
+            <button class="admin-btn" id="openWordManagerHardBtn">
+                <i class="fas fa-edit"></i> Kelola Kata-Kata (SUSAH)
+            </button>
+            <button class="admin-btn danger" id="deleteEasyLeaderboardBtn">
+                <i class="fas fa-trash"></i> Hapus Papan Skor (MUDAH)
+            </button>
+            <button class="admin-btn danger" id="deleteMediumLeaderboardBtn">
+                <i class="fas fa-trash"></i> Hapus Papan Skor (SEDANG)
+            </button>
+            <button class="admin-btn danger" id="deleteHardLeaderboardBtn">
+                <i class="fas fa-trash"></i> Hapus Papan Skor (SUSAH)
+            </button>
+            <button class="admin-btn danger" id="deleteAllLeaderboardsBtn">
+                <i class="fas fa-trash"></i> Hapus Semua Papan Skor
+            </button>
+            <button class="admin-btn" id="resetAllDataBtn">
+                <i class="fas fa-redo"></i> Reset Semua Data
+            </button>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="logo">
+            <i class="fas fa-keyboard"></i>
+        </div>
+        <h1>APLIKASI MENGETIK CEPAT MA DDI MAJENE</h1>
+        
+        <div class="container">
+            <div class="level-selector">
+                <button class="level-btn easy active" data-level="easy">MUDAH</button>
+                <button class="level-btn medium" data-level="medium">SEDANG</button>
+                <button class="level-btn hard" data-level="hard">SUSAH</button>
+            </div>
+            
+            <div class="settings">
+                <div class="setting-group">
+                    <label for="customTime">Atur Waktu Mengetik: <input type="number" id="customTime" min="1" max="60" value="10"> Menit</label>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div id="game">
+                <div id="countdown">Hitung mundur: <span id="timer">120</span> detik</div>
+                
+                <div id="wordDisplay">Get ready!</div>
+                
+                <input type="text" id="wordInput" placeholder="mulai mengetik..." autofocus>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="score">0</div>
+                        <div class="stat-label">SKOR</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="wpm">0</div>
+                        <div class="stat-label">KATA PER MENIT</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="accuracy">100%</div>
+                        <div class="stat-label">AKURASI</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="start-btn" id="startBtn">
+                <i class="fas fa-play"></i> MULAI
+            </button>
+        </div>
+
+        <div class="leaderboard">
+            <h2><i class="fas fa-trophy"></i> PAPAN SKOR</h2>
+            
+            <div class="leaderboard-tabs">
+                <button class="leaderboard-tab active" data-level="easy">MUDAH</button>
+                <button class="leaderboard-tab" data-level="medium">SEDANG</button>
+                <button class="leaderboard-tab" data-level="hard">SUSAH</button>
+            </div>
+            
+            <div class="leaderboard-container active" id="leaderboardEasy">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>NAMA</th>
+                            <th>SKOR</th>
+                            <th>KPM</th>
+                            <th>WAKTU</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBodyEasy"></tbody>
+                </table>
+            </div>
+            
+            <div class="leaderboard-container" id="leaderboardMedium">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>NAMA</th>
+                            <th>SKOR</th>
+                            <th>KPM</th>
+                            <th>WAKTU</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBodyMedium"></tbody>
+                </table>
+            </div>
+            
+            <div class="leaderboard-container" id="leaderboardHard">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>NAMA</th>
+                            <th>SKOR</th>
+                            <th>KPM</th>
+                            <th>WAKTU</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBodyHard"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
