@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri - MA DDI Majene</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Additional styles for gallery page */
+        .full-gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem;
+        }
+        .full-gallery-item {
+            background-color: #e0e0e0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .full-gallery-item .placeholder-img {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            background-color: #f0f0f0;
+        }
+        .full-gallery-item p {
+            margin: 0;
+            padding: 10px;
+            font-weight: bold;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-placeholder">Logo</div>
+            <h1>MA DDI Baruga Majene</h1>
+            <p>Pondok Pesantren Ihyaul Ulum DDI Baruga</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="akademik.html">Akademik</a></li>
+                <li><a href="kesiswaan.html">Kesiswaan</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="gallery-main">
+            <h2>Galeri Foto MA DDI Baruga Majene</h2>
+            <p>Berikut adalah beberapa momen dan fasilitas yang ada di lingkungan sekolah kami. <em>(Foto-foto ini adalah placeholder berdasarkan temuan awal, akan diganti dengan gambar berkualitas tinggi).</em></p>
+
+            <div class="full-gallery-container">
+                <div class="full-gallery-item">
+                    <div class="placeholder-img">Foto Gerbang Utama</div>
+                    <p>Gerbang Utama Pesantren</p>
+                </div>
+                <div class="full-gallery-item">
+                    <div class="placeholder-img">Foto Gedung Belajar</div>
+                    <p>Gedung Belajar Aliyah</p>
+                </div>
+                <div class="full-gallery-item">
+                    <div class="placeholder-img">Foto Ruang Kelas</div>
+                    <p>Suasana Ruang Kelas</p>
+                </div>
+                <div class="full-gallery-item">
+                    <div class="placeholder-img">Foto Perpustakaan</div>
+                    <p>Perpustakaan Sekolah</p>
+                </div>
+                <div class="full-gallery-item">
+                    <div class="placeholder-img">Foto Lab Komputer</div>
+                    <p>Laboratorium Komputer & Bahasa</p>
+                </div>
+                <div class="full-gallery-item">
+                    <div class="placeholder-img">Foto Asrama</div>
+                    <p>Asrama Santri</p>
+                </div>
+                <div class="full-gallery-item">
+                    <div class="placeholder-img">Foto Kegiatan Pramuka</div>
+                    <p>Kegiatan Pramuka</p>
+                </div>
+                 <div class="full-gallery-item">
+                    <div class="placeholder-img">Foto Pementasan Seni</div>
+                    <p>Pementasan Sanggar Seni</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MA DDI Baruga Majene. All Rights Reserved.</p>
+        <p>Jl. Muhammad Saleh Bone No. 1 Baruga, Majene 91414, Sulawesi Barat.</p>
+        <p>Kontak (WhatsApp): +62 852-5530-8111</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
